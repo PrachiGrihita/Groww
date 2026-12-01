@@ -1,0 +1,84 @@
+GROWW FACTS-ONLY MUTUAL FUND FAQ ASSISTANT
+==========================================
+
+We are picking the Groww app (https://groww.in/) for this project.
+
+AMC: HDFC Mutual Fund
+
+We are building a small FAQ assistant that answers facts about mutual fund
+schemes - e.g., expense ratio, exit load, minimum SIP, lock-in (ELSS),
+riskometer, benchmark, and how to download statements - using only official
+public pages. Every answer must include one source link. No advice.
+
+WHO THIS HELPS
+--------------
+Retail users comparing schemes; support/content teams answering repetitive
+MF questions.
+
+SCOPE / CORPUS (ONLY THESE PAGES - NO INTERNAL LINK CRAWLING)
+-------------------------------------------------------------
+#   Page                                             URL
+1   AMC overview - HDFC Mutual Fund                  https://groww.in/mutualfunds/amc/hdfc-mutual-funds
+2   Large Cap - HDFC Large Cap Fund Direct Growth    https://groww.in/mutualfunds/hdfc-large-cap-funddirect-growth
+3   Flexi Cap - HDFC Flexi Cap Direct Plan Growth    https://groww.in/mutualfunds/hdfc-equity-fund-direct-growth
+4   ELSS - HDFC ELSS Tax Saver Fund Direct Plan Growth
+                                                     https://groww.in/mutualfunds/hdfc-elss-tax-saver-fund-direct-plan-growth
+5   Mid Cap - HDFC Mid Cap Fund Direct Growth        https://groww.in/mutualfunds/hdfc-mid-cap-fund-direct-growth
+
+NOTE: The /mutualfunds/ paths above return HTTP 404 as of build time. The
+canonical live pages are the same pages under /mutual-funds/ and are the URLs
+used by this project:
+  https://groww.in/mutual-funds/amc/hdfc-mutual-funds
+  https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+  https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth
+  https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth
+  https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+
+DO NOT scrape internal links or other pages. Only the five pages above.
+
+FAQ ASSISTANT (WORKING PROTOTYPE)
+---------------------------------
+- Answers factual queries only, e.g. "Expense ratio of X?", "ELSS lock-in?",
+  "Minimum SIP?", "Exit load?", "Riskometer/benchmark?", "How to download
+  capital-gains statement?".
+- Shows one clear citation link in every answer.
+- Refuses opinionated/portfolio questions (e.g. "Should I buy/sell?") with a
+  polite, facts-only message and a relevant educational link.
+- Beautiful UI: welcome line + 3 example questions and a note:
+  "Facts-only. No investment advice." Professional UI that Groww could use.
+  Layout similar to Claude/ChatGPT: question input at the bottom, answers
+  above. Disclaimer snippet in the UI (facts-only, no advice).
+
+KEY CONSTRAINTS
+---------------
+- Public sources only. No screenshots of app back-end; no third-party blogs.
+- No PII. Do not accept/store PAN, Aadhaar, account numbers, OTPs, emails,
+  or phone numbers.
+- No performance claims. Do not compute/compare returns; link to the official
+  factsheet/page if asked.
+- Clarity and transparency. Answers <= 3 sentences; add
+  "Last updated from sources: <date>".
+
+TECHNICAL NOTES
+---------------
+- Demo project. Architecture must make every RAG stage explicit:
+  Loading -> Chunking -> Embedding -> Retrieval -> Guards -> Answer.
+  Each stage is a separately implemented phase.
+- Chunking strategy: chosen by the coding agent (section-aware + structured
+  facts + fixed-size fallback).
+- Embedding model: all-MiniLM-L6-v2.
+- Vector DB: ChromaDB.
+- LLM: Groq (https://console.groq.com/keys), model qwen/qwen3-32b
+  (configurable; the brief's "qwen/qwen3.8-27b" is set as the default in
+  .env.example and can be swapped without code changes).
+
+POST-BUILD CHANGE REQUESTS
+--------------------------
+20.1 Fund manager answers must list ALL current fund managers, not just one.
+20.2 Understand scheme names with wrong spelling, lower case or upper case,
+     and still answer correctly (fuzzy scheme matching).
+
+DELIVERABLES
+------------
+Problemstatement.txt, PRD.md, architecture.md, Data/Implementation.md,
+working prototype, API, chat UI, demo test pass, deployment notes, tests.
