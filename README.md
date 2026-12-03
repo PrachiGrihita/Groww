@@ -4,6 +4,8 @@
 
 Ask about expense ratio, exit load, minimum SIP, ELSS lock-in, riskometer, benchmark, fund managers, AUM, launch date, or statement downloads. Every answer is short, cited to one official Groww page, and ends with **Last updated from sources**. No advice. No PII. No performance claims.
 
+**GitHub repository:** <https://github.com/PrachiGrihita/Groww>
+
 ---
 
 ## Why it exists
@@ -12,19 +14,23 @@ Retail investors and support teams ask the same factual questions repeatedly. Ge
 
 ---
 
-## Corpus (only these five pages)
+## Source list (corpus)
+
+Only these five official Groww pages are loaded. Nothing else is crawled, and no internal links are followed.
 
 > The brief's `/mutualfunds/...` URLs return HTTP 404 today. The same pages live on Groww's canonical `/mutual-funds/...` paths and those are what the app loads.
 
-| # | Page | URL |
-|---|---|---|
-| 1 | HDFC Mutual Fund — AMC overview | <https://groww.in/mutual-funds/amc/hdfc-mutual-funds> |
-| 2 | HDFC Large Cap Fund Direct Growth | <https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth> |
-| 3 | HDFC Flexi Cap Fund Direct Plan Growth | <https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth> |
-| 4 | HDFC ELSS Tax Saver Fund Direct Plan Growth | <https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth> |
-| 5 | HDFC Mid Cap Fund Direct Growth | <https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth> |
+| # | Page | URL | Snapshot |
+|---|---|---|---|
+| 1 | HDFC Mutual Fund — AMC overview | <https://groww.in/mutual-funds/amc/hdfc-mutual-funds> | `data/sources/hdfc-mutual-funds-amc.html` |
+| 2 | HDFC Large Cap Fund Direct Growth | <https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth> | `data/sources/hdfc-large-cap-fund-direct-growth.html` |
+| 3 | HDFC Flexi Cap Fund Direct Plan Growth | <https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth> | `data/sources/hdfc-equity-fund-direct-growth.html` |
+| 4 | HDFC ELSS Tax Saver Fund Direct Plan Growth | <https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth> | `data/sources/hdfc-elss-tax-saver-fund-direct-plan-growth.html` |
+| 5 | HDFC Mid Cap Fund Direct Growth | <https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth> | `data/sources/hdfc-mid-cap-fund-direct-growth.html` |
 
-The loader never follows links inside the pages. HTML snapshots are committed under `data/sources/` so the demo works even if Groww blocks server-side requests.
+Snapshots captured **01 Dec 2026**. The loader never follows links inside the pages. HTML snapshots are committed under `data/sources/` so the demo works even if Groww blocks server-side requests.
+
+**Additional source used for one process answer:** the capital-gains statement steps are a curated Groww app flow (`Profile → Reports/Statements → Capital gains`), cited to the HDFC AMC page above because none of the five pages contains a dedicated help article.
 
 ---
 
@@ -148,6 +154,28 @@ PII checks cover PAN, Aadhaar, email, phone, OTP, IFSC, card, and account number
 
 ---
 
+## Sample Q&A
+
+Exact responses from the current build (extractive mode). With a Groq key the wording is natural but the facts and citation stay the same.
+
+| Question | Answer | Cited page |
+|---|---|---|
+| What is the expense ratio of HDFC Large Cap Fund? | The expense ratio of HDFC Large Cap Fund Direct Growth is 0.99%. | HDFC Large Cap Fund |
+| What is the ELSS lock-in period? | HDFC ELSS Tax Saver Fund Direct Plan Growth has a lock-in period of 3 years (statutory ELSS lock-in). | HDFC ELSS Tax Saver Fund |
+| What is the minimum SIP for HDFC Mid Cap Fund? | The minimum SIP for HDFC Mid Cap Fund Direct Growth is ₹100. | HDFC Mid Cap Fund |
+| What is the exit load for HDFC Flexi Cap Fund? | The exit load for HDFC Flexi Cap Direct Plan Growth is 1% if redeemed within 1 year. | HDFC Flexi Cap Fund |
+| What is the benchmark for HDFC Flexi Cap Fund? | The benchmark for HDFC Flexi Cap Direct Plan Growth is NIFTY 500 Total Return Index (NIFTY 500 TRI). | HDFC Flexi Cap Fund |
+| Who manages HDFC ELSS Tax Saver Fund? | The current fund managers of HDFC ELSS Tax Saver Fund Direct Plan Growth are Amar Kalkundrikar and Dhruv Muchhal. | HDFC ELSS Tax Saver Fund |
+| What is the risk level of HDFC ELSS? | As per Groww, HDFC ELSS Tax Saver Fund Direct Plan Growth is rated Very High risk. | HDFC ELSS Tax Saver Fund |
+| `expence ratio hdfc largecap` | The expense ratio of HDFC Large Cap Fund Direct Growth is 0.99%. | HDFC Large Cap Fund |
+| Should I buy HDFC Mid Cap Fund? | I can only share factual scheme details and can't recommend whether to buy, sell, or hold any fund. For official scheme information, see the linked Groww page. | HDFC Mid Cap Fund |
+| What returns did HDFC Large Cap give? | I can't calculate or compare returns; I only report facts published on the official Groww pages. The linked scheme page has the official performance information. | HDFC Large Cap Fund |
+| My PAN is ABCDE1234F | For your privacy, please don't share your PAN or any personal financial details. I can still answer factual scheme questions without any personal information. | HDFC Mutual Fund (AMC) |
+
+The final row never echoes the PAN: the browser blocks it, and the server also rejects PII before retrieval and storage.
+
+---
+
 ## Change requests addressed
 
 | Request | Implementation |
@@ -217,6 +245,19 @@ The demo asserts citation presence, ≤3 sentences, last-updated, correct facts,
 - **Model tag:** Groq's public catalog may not expose `qwen/qwen3.8-27b`; the app automatically retries `GROQ_FALLBACK_MODEL`. Change `GROQ_MODEL` without touching code.
 - **No PII storage:** messages are not written to disk or a database. The browser does not persist chat history. Only in-memory DOM state exists for the current tab.
 - **One citation:** the API returns exactly one `source_url`; the UI renders it as a single source card.
+
+---
+
+## Disclaimer
+
+- **Not investment advice.** This is a factual FAQ demo, not a recommendation, suitability assessment, or offer to buy or sell any scheme.
+- **Not affiliated with Groww or HDFC.** This project is independent. Groww, HDFC Mutual Fund, and HDFC AMC names and marks belong to their respective owners.
+- **Facts can change.** Expense ratios, exit loads, lock-ins, benchmarks, managers, and AUM change over time. Figures reflect the five Groww pages on **01 Dec 2026**; always confirm on the linked official page and the scheme's SID/KIM.
+- **No performance claims.** Returns, NAV history, holdings, and peer comparisons are deliberately excluded, and performance questions are refused.
+- **No PII.** PAN, Aadhaar, account numbers, OTPs, emails, and phone numbers are blocked before retrieval and are never echoed, logged, or stored.
+- **Answers can be incomplete.** Automated extraction and generation may miss context. Use official scheme documents before making any financial decision.
+
+> Mutual fund investments are subject to market risks. Read all scheme-related documents carefully.
 
 ---
 
